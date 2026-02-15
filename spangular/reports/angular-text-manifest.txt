@@ -1,0 +1,357 @@
+— Corporate FDs beating inflation
+— Critical illness protection
+— Curated high-alpha equity & debt fund baskets
+— Director (Strategic growth & sustainability leader)
+— ELSS, 80C/80D optimisation
+— Find out how much to invest monthly to reach your dream amount
+— Founder & Managing Director (30 yrs experience, Masters in Economics)
+— Head of Compliance (13 yrs in finance & regulations)
+— less than your daily coffee — and you'll reach
+— Maximize your deductions
+— Negotiated rates with banking partners
+— Portfolio overview, goal tracker & tax centre
+— Portfolio, goals, transactions & smart alerts
+— See how your monthly investments can grow over time
+— Sovereign-backed capital protection
+— Strategic selling to minimize capital gains tax
+— Tax-saving mutual funds under Section 80C
+— Term plans with top claim settlement ratios
+— Zero-depreciation covers
+— Zero-depreciation mobility covers
+, handpicked by our research team.
+, Single Point Wealth Management is expanding into India, dedicated to personalized financial services.
+, you'd get
+; @ViewChild('cbInput') private cbInput?: ElementRef
+!` }, { keywords: ['location', 'address', 'office', 'where', 'visit', 'direction'], answer: `Our office is located at:
+. Start today. Your future self will thank you.
+. That's
+(+91) 8072871049
+(null); readonly mobileMenuOpen = signal(false); readonly toolsDropOpen = signal(false); readonly activeGallery = signal
+): boolean { return this.activeModal() === id; } openMobileMenu(): void { this.mobileMenuOpen.set(true); } closeMobileMenu(): void { this.mobileMenuOpen.set(false); } toggleToolsDrop(event?: Event): void { event?.preventDefault(); event?.stopPropagation(); this.toolsDropOpen.set(!this.toolsDropOpen()); } closeAllDrops(): void { this.toolsDropOpen.set(false); } switchGallery(type: GalleryType): void { this.activeGallery.set(type); } openLightboxFromCard(card: HTMLElement): void { const screen = card.querySelector('.g-screen') as HTMLElement | null; const titleNode = card.querySelector('.g-info h4'); const descNode = card.querySelector('.g-info p'); if (!screen || !titleNode || !descNode) { return; } this.lightboxScreenHtml.set(screen.innerHTML); this.lightboxScreenBg.set(screen.style.background); this.lightboxTitle.set(titleNode.textContent ?? ''); this.lightboxDesc.set(descNode.textContent ?? ''); this.lightboxOpen.set(true); } closeLightbox(): void { this.lightboxOpen.set(false); } }
+): void { const current = this.activeModal(); if (!id || current === id) { this.activeModal.set(null); } } isModalOpen(id: Exclude
+): void { this.activeModal.set(id); } closeModal(id?: Exclude
+{ const out: typeof this.ticker.items = []; for (let i = 0; i
+{ const pO = Math.max(4, (d.ours / mx) * 100); const pT = Math.max(4, (d.trad / mx) * 100); const pI = Math.max(4, (d.inv / mx) * 100); h += `
+{ const pV = Math.max(4, (d.val / mx) * 100); const pI = Math.max(4, (d.inv / mx) * 100); const pT = Math.max(4, (target / mx) * 100); h += `
+{ if (!this.isBrowser) { return; } this.doc.body.style.overflow = this.shouldLockBody() ? 'hidden' : ''; }); } setNavbarScrolled(scrolled: boolean): void { this.navbarScrolled.set(scrolled); } openModal(id: Exclude
+{ if (entry.isIntersecting) { entry.target.classList.add('vis'); this.observer?.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' } ); this.observer.observe(this.el.nativeElement); }); } ngOnDestroy(): void { this.observer?.disconnect(); } } export type ModalId = 'contactModal' | 'sipModal' | 'targetModal' | null; export type GalleryType = 'web' | 'mob'; export type SipMode = 'sip' | 'lump'; export interface TickerItem { name: string; val: string; up: boolean; } export interface KnowledgeEntry { keywords: string[]; answer: string; } export interface ChatMessage { sender: 'bot' | 'user'; html: string; time: string; typing?: boolean; } import { Injectable, signal } from '@angular/core'; import { SipMode } from '../models/types'; @Injectable({ providedIn: 'root' }) export class CalculatorService { readonly sipMode = signal
+{ if (s
+{ this.addBotMessage("Hello! 👋 Welcome to
+{ this.calc.calcSIP(); this.calc.calcTarget(); }, 150); } ngOnDestroy(): void { this.revealObs?.disconnect(); if (this.resizeTimeout !== null) { clearTimeout(this.resizeTimeout); } } }
+{{ calc.sipAmtLabel() }}
+{{ calc.sipAmtVal() }}
+{{ calc.sipDiff() }}
+{{ calc.sipGain() }}
+{{ calc.sipInv() }}
+{{ calc.sipRtVal() }}
+{{ calc.sipTotal() }}
+{{ calc.sipTrad() }}
+{{ calc.sipYrVal() }}
+{{ calc.tgtAmtVal() }}
+{{ calc.tgtDaily() }}
+{{ calc.tgtGoal() }}
+{{ calc.tgtInvested() }}
+{{ calc.tgtRtVal() }}
+{{ calc.tgtSIP() }}
+{{ calc.tgtWealth() }}
+{{ calc.tgtYears() }}
+{{ calc.tgtYrVal() }}
+{{ item.name }}
+{{ item.up ? '▲' : '▼' }} {{ item.val }}
+{{ msg.time }}
+{{ q }}
+{{ ui.lightboxDesc() }}
+{{ ui.lightboxTitle() }}
+/day
+`; }); this.sipBarsHtml.set(h); } updateTgtAmt(value: number): void { this.tgtAmt.set(value); this.calcTarget(); } updateTgtYr(value: number): void { this.tgtYr.set(value); this.calcTarget(); } updateTgtRt(value: number): void { this.tgtRt.set(value); this.calcTarget(); } calcTarget(): void { const target = this.tgtAmt(); const y = this.tgtYr(); const r = this.tgtRt(); this.tgtAmtVal.set(this.fmt(target)); this.tgtYrVal.set(String(y)); this.tgtRtVal.set(r + '%'); const ri = r / 100 / 12; const n = y * 12; const sip = target / ((((1 + ri) ** n - 1) / ri) * (1 + ri)); const totalInvested = sip * n; const wealthCreated = target - totalInvested; const daily = sip / 30; this.tgtSIP.set(this.fmt(Math.round(sip))); this.tgtInvested.set(this.fmt(Math.round(totalInvested))); this.tgtWealth.set(this.fmt(Math.round(wealthCreated))); this.tgtDaily.set('₹' + Math.round(daily).toLocaleString('en-IN')); this.tgtGoal.set(this.fmt(target)); this.tgtYears.set(y + (y === 1 ? ' year' : ' years')); this.drawTargetBars(sip, y, r, target); } private drawTargetBars(sip: number, y: number, r: number, target: number): void { const steps: number[] = []; if (y
+`; }); this.tgtBarsHtml.set(h); } } import { Injectable } from '@angular/core'; import { KnowledgeEntry } from '../models/types'; @Injectable({ providedIn: 'root' }) export class ChatbotService { readonly knowledgeBase: KnowledgeEntry[] = [ { keywords: ['service', 'what do you do', 'offer', 'help', 'what can', 'provide'], answer: `We offer a comprehensive suite of financial services:
+© 2026 Single Point Wealth Management. All rights reserved.
++14.2%
+= 100000) { return '₹' + (n / 100000).toFixed(1) + 'L'; } return '₹' + Math.round(n).toLocaleString('en-IN'); } sipCalc(m: number, y: number, r: number): number { const ri = r / 100 / 12; const n = y * 12; return m * (((1 + ri) ** n - 1) / ri) * (1 + ri); } lumpCalc(p: number, y: number, r: number): number { return p * (1 + r / 100) ** y; } switchSipMode(mode: SipMode): void { this.sipMode.set(mode); this.sipAmtLabel.set(mode === 'sip' ? 'Monthly Investment' : 'Lumpsum Amount'); if (mode === 'lump') { this.sipAmtMin.set(10000); this.sipAmtMax.set(10000000); this.sipAmtStep.set(10000); this.sipAmt.set(500000); } else { this.sipAmtMin.set(1000); this.sipAmtMax.set(500000); this.sipAmtStep.set(1000); this.sipAmt.set(25000); } this.calcSIP(); } updateSipAmt(value: number): void { this.sipAmt.set(value); this.calcSIP(); } updateSipYr(value: number): void { this.sipYr.set(value); this.calcSIP(); } updateSipRt(value: number): void { this.sipRt.set(value); this.calcSIP(); } calcSIP(): void { const a = this.sipAmt(); const y = this.sipYr(); const r = this.sipRt(); this.sipAmtVal.set(this.fmt(a)); this.sipYrVal.set(String(y)); this.sipRtVal.set(r + '%'); let inv: number; let tot: number; let trad: number; if (this.sipMode() === 'sip') { inv = a * y * 12; tot = this.sipCalc(a, y, r); trad = this.sipCalc(a, y, 7); } else { inv = a; tot = this.lumpCalc(a, y, r); trad = this.lumpCalc(a, y, 7); } this.sipInv.set(this.fmt(Math.round(inv))); this.sipGain.set(this.fmt(Math.round(tot - inv))); this.sipTotal.set(this.fmt(Math.round(tot))); this.sipTrad.set(this.fmt(Math.round(trad))); this.sipDiff.set(this.fmt(Math.round(tot - trad)) + ' less'); this.drawSipBars(a, y, r); } private drawSipBars(a: number, y: number, r: number): void { const steps: number[] = []; if (y
+= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${m
+● NAV Alert
+● Renewal Due
+● SIP Debited
+✅ Independent & unbiased recommendations
+✅ SEBI Regulated, IRDAI Approved, RBI Compliant
+🎯
+🎯 ${this.fmt(target)}
+🎯 Your Target
+👤
+💡
+💡 You can also use our
+💬
+💻
+📈
+📊
+📋
+📍
+📞
+📞 Call us: (+91) 8072871049
+📧
+📱
+🕐
+🚗
+🛡️
+${this.fmt(Math.round(d.inv))}
+${this.fmt(Math.round(d.ours))}
+${this.fmt(Math.round(d.trad))}
+${this.fmt(Math.round(d.val))}
+₹1.5L
+₹10K
+₹10K debited for Axis Blue
+₹2.4Cr
+₹2.8L
+₹24.5K
+₹500Cr+
+₹5L
+0) { return bestMatch.answer; } return `I appreciate your question! While I may not have the exact answer right now, our team would love to help you.
+1 Feb
+1,200+
+10:00 AM – 1:00 PM
+10:00 AM – 5:00 PM
+13+ years in finance and regulations. Holds a Master's in Economics, a Financial Management Diploma, and a Certificate of Financial Planning. Ensures every piece of client advice meets the highest standards.
+15 years of UK expertise
+15 Years UK Expertise
+28 Jan
+30+
+30+ Years
+30+ years of senior experience in India and the UK. Holds a Master's in Economics and a Diploma in Financial Advising. Bijaya's vision for client-first wealth management is the foundation of Single Point.
+31, Kharavela Nagar, Unit 3
+35%
+5 Feb
+52%
+7%
+78%
+80C Used
+80C/80D Optimisation
+9:41
+a
+A strategic visionary who leads initiatives that drive growth and sustainability. He inspires teams across functions, ensuring every decision aligns with the organisation's pursuit of excellence.
+About Us
+Active
+All shields active
+Always here to help
+AMFI Registered
+Amount Invested
+Assets Advised
+Axis Bluechip up 1.2%
+Backside of Ram Mandir
+Bhubaneswar — 751001, Odisha
+Bhubaneswar, Odisha — 751001
+BKP
+Book a free 30-minute consultation — we'll map a plan that fits your life, your goals, your timeline.
+Call us:
+Capital gains & 80C/80D utilisation reports.
+Capital Protected
+Careers
+Chat on WhatsApp
+Child Education
+Choose a service
+clearTimeout(id)); } }
+Click here to chat on WhatsApp
+Client Login
+Combined Experience
+Company
+Comprehensive critical illness protection — because health is your real wealth.
+Contact
+Contact Us
+Corporate FDs beating inflation — your capital, always working harder.
+Corporate Fixed Deposits
+Corporate Treasury
+Curated high-alpha equity & debt fund baskets, handpicked by our research team.
+curated high-alpha equity & debt mutual fund baskets
+Director
+Disclaimer: Investments in securities market are subject to market risks. Read all related documents carefully before investing. Registration granted by SEBI, membership of BASL and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. The securities quoted are for illustration only and are not recommendatory. Past performance is not indicative of future results.
+Disclosure
+Dream big, plan smart. Tell us your target and timeline — we'll tell you the SIP you need.
+Dream Home
+Driven by Purpose.
+Each client's uniqueness is recognized, ensuring customized financial plans align with your needs. Our recommendations are unbiased and driven solely by your financial objectives.` }, { keywords: ['mutual fund', 'sip', 'equity', 'invest'], answer: `We offer
+Education
+ELSS Investments
+ELSS, 80C/80D optimisation & strategic tax-loss harvesting.
+Email
+Email:
+Estate Planning
+Every Financial Need,
+Every SIP, premium, maturity.
+Expected Return
+Explore Services
+Families Secured
+FD Matured
+Feel free to visit us during working hours!` }, { keywords: ['hour', 'timing', 'open', 'when', 'working', 'time', 'schedule'], answer: `Our working hours are:
+Fixed Deposits
+Founder & Managing Director
+From your first SIP to your retirement corpus — we architect wealth strategies that compound not just returns, but peace of mind.
+Full Name
+Goal Tracker
+Goals
+Government Bonds
+Govt Bonds
+Growth Comparison
+Have a wonderful day! 🌟` }, { keywords: ['app', 'mobile', 'dashboard', 'tech', 'technology', 'portal'], answer: `We offer a powerful
+HDFC Life
+HDFC Life premium 15 Mar
+Head — Compliance
+Health Cover
+Home
+Home Loan assistance
+Home Loans
+How can I assist you today?` }, { keywords: ['thank', 'thanks', 'bye', 'goodbye', 'see you'], answer: `You're welcome! 😊 If you need anything else, don't hesitate to ask.
+import { CommonModule } from '@angular/common'; import { Component, inject } from '@angular/core'; import { CalculatorService } from '../../shared/services/calculator.service'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-sip-calculator-modal', standalone: true, imports: [CommonModule], templateUrl: './sip-calculator-modal.component.html', styleUrl: './sip-calculator-modal.component.css' }) export class SipCalculatorModalComponent { readonly calc = inject(CalculatorService); readonly ui = inject(UiStateService); close(): void { this.ui.closeModal('sipModal'); } onOverlayClick(event: MouseEvent): void { if (event.target === event.currentTarget) { this.close(); } } }
+import { CommonModule } from '@angular/common'; import { Component, inject } from '@angular/core'; import { CalculatorService } from '../../shared/services/calculator.service'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-target-achiever-modal', standalone: true, imports: [CommonModule], templateUrl: './target-achiever-modal.component.html', styleUrl: './target-achiever-modal.component.css' }) export class TargetAchieverModalComponent { readonly calc = inject(CalculatorService); readonly ui = inject(UiStateService); close(): void { this.ui.closeModal('targetModal'); } onOverlayClick(event: MouseEvent): void { if (event.target === event.currentTarget) { this.close(); } } }
+import { CommonModule } from '@angular/common'; import { Component, inject } from '@angular/core'; import { GalleryType } from '../../shared/models/types'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-app-showcase', standalone: true, imports: [CommonModule], templateUrl: './app-showcase.component.html', styleUrl: './app-showcase.component.css' }) export class AppShowcaseComponent { readonly ui = inject(UiStateService); switchGallery(type: GalleryType): void { this.ui.switchGallery(type); } openLightbox(card: HTMLElement): void { this.ui.openLightboxFromCard(card); } }
+import { CommonModule } from '@angular/common'; import { Component, inject } from '@angular/core'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-contact-modal', standalone: true, imports: [CommonModule], templateUrl: './contact-modal.component.html', styleUrl: './contact-modal.component.css' }) export class ContactModalComponent { readonly ui = inject(UiStateService); close(): void { this.ui.closeModal('contactModal'); } onOverlayClick(event: MouseEvent): void { if (event.target === event.currentTarget) { this.close(); } } onSubmit(event: Event): void { event.preventDefault(); window.alert('Thank you! Our advisor will contact you within 24 hours.'); this.close(); } }
+import { CommonModule } from '@angular/common'; import { Component, inject } from '@angular/core'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-mobile-menu', standalone: true, imports: [CommonModule], templateUrl: './mobile-menu.component.html', styleUrl: './mobile-menu.component.css' }) export class MobileMenuComponent { readonly ui = inject(UiStateService); closeMM(): void { this.ui.closeMobileMenu(); } openModalFromMenu(modal: 'contactModal' | 'sipModal' | 'targetModal'): void { this.closeMM(); this.ui.openModal(modal); } }
+import { CommonModule, isPlatformBrowser } from '@angular/common'; import { Component, ElementRef, HostListener, OnDestroy, PLATFORM_ID, ViewChild, inject } from '@angular/core'; import { FormsModule } from '@angular/forms'; import { ChatMessage } from '../../shared/models/types'; import { ChatbotService } from '../../shared/services/chatbot.service'; @Component({ selector: 'app-chatbot-widget', standalone: true, imports: [CommonModule, FormsModule], templateUrl: './chatbot-widget.component.html', styleUrl: './chatbot-widget.component.css' }) export class ChatbotWidgetComponent implements OnDestroy { private readonly chatbot = inject(ChatbotService); private readonly platformId = inject(PLATFORM_ID); @ViewChild('cbMessages') private cbMessages?: ElementRef
+import { Component } from '@angular/core'; @Component({ selector: 'app-compliance-strip', standalone: true, templateUrl: './compliance-strip.component.html', styleUrl: './compliance-strip.component.css' }) export class ComplianceStripComponent {}
+import { Component } from '@angular/core'; @Component({ selector: 'app-footer', standalone: true, templateUrl: './footer.component.html', styleUrl: './footer.component.css' }) export class FooterComponent { onSubmitNewsletter(event: Event): void { event.preventDefault(); } }
+import { Component } from '@angular/core'; @Component({ selector: 'app-founders-section', standalone: true, templateUrl: './founders-section.component.html', styleUrl: './founders-section.component.css' }) export class FoundersSectionComponent {}
+import { Component } from '@angular/core'; @Component({ selector: 'app-services-section', standalone: true, templateUrl: './services-section.component.html', styleUrl: './services-section.component.css' }) export class ServicesSectionComponent {}
+import { Component } from '@angular/core'; @Component({ selector: 'app-whatsapp-float', standalone: true, templateUrl: './whatsapp-float.component.html', styleUrl: './whatsapp-float.component.css' }) export class WhatsappFloatComponent {} import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject } from '@angular/core'; import { isPlatformBrowser } from '@angular/common'; import { PLATFORM_ID } from '@angular/core'; @Directive({ selector: '[appRevealOnScroll]', standalone: true }) export class RevealOnScrollDirective implements OnInit, OnDestroy { private readonly el = inject(ElementRef
+import { Component, inject } from '@angular/core'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-cta-section', standalone: true, templateUrl: './cta-section.component.html', styleUrl: './cta-section.component.css' }) export class CtaSectionComponent { readonly ui = inject(UiStateService); }
+import { Component, inject } from '@angular/core'; import { UiStateService } from '../../shared/services/ui-state.service'; @Component({ selector: 'app-hero', standalone: true, templateUrl: './hero.component.html', styleUrl: './hero.component.css' }) export class HeroComponent { readonly ui = inject(UiStateService); }
+in
+in Your Pocket.
+independent from any single company
+info@singlepoint.co.in
+Invested
+IRDAI Approved
+Just
+Leadership
+Led by Experience,
+Let us help you save more on taxes!` }, { keywords: ['loan', 'home', 'housing', 'mortgage'], answer: `We offer
+Let's build it together.
+Let's Connect
+li')) { this.ui.closeAllDrops(); } } @HostListener('document:keydown.escape') onEscape(): void { this.ui.closeAllDrops(); } }
+Life Insurance
+Lumpsum
+Market insights, delivered weekly.
+menu in the navigation bar!` }, { keywords: ['experience', 'trust', 'why', 'choose', 'families'], answer: `Here's why 1,200+ families trust us:
+Mobile App
+Monday – Friday:
+Monthly SIP
+Monthly SIP Needed
+Mutual Funds
+Negotiated rates with our banking partners — your dream home, closer.
+Net worth at a glance.
+Net worth, XIRR, asset allocation at a glance.
+now serving India
+NP
+NRI Services
+of
+on this website to see how your money can grow over time!
+One Trusted Partner.
+Or chat with us on
+Or try asking about our services, contact info, location, or working hours!`; } } import { Injectable } from '@angular/core'; import { TickerItem } from '../models/types'; @Injectable({ providedIn: 'root' }) export class TickerService { readonly items: TickerItem[] = [ { name: 'NIFTY 50', val: '22,450', up: true }, { name: 'SENSEX', val: '73,980', up: true }, { name: 'GOLD', val: '61,200', up: false }, { name: 'NASDAQ', val: '16,099', up: true }, { name: 'USD/INR', val: '82.90', up: false }, { name: 'CRUDE', val: '78.45', up: true }, { name: 'BANK NIFTY', val: '47,280', up: true }, { name: 'SILVER', val: '73,500', up: false } ]; } import { Injectable, computed, effect, inject, signal } from '@angular/core'; import { isPlatformBrowser } from '@angular/common'; import { DOCUMENT } from '@angular/common'; import { PLATFORM_ID } from '@angular/core'; import { GalleryType, ModalId } from '../models/types'; @Injectable({ providedIn: 'root' }) export class UiStateService { private readonly doc = inject(DOCUMENT); private readonly platformId = inject(PLATFORM_ID); private readonly isBrowser = isPlatformBrowser(this.platformId); readonly activeModal = signal
+Other
+Our advisor will reach out within 24 hours. Your journey to financial freedom starts with one conversation.
+Our tailored approach respects your individual circumstances and goals. We prioritize your interests over affiliations, remaining
+Our team is ready to assist you!` }, { keywords: ['calculator', 'tool', 'sip calc', 'target'], answer: `We have two powerful calculators on our website:
+over the same period.
+Perfect for conservative investors looking for guaranteed returns with zero credit risk.` }, { keywords: ['whatsapp', 'chat', 'message'], answer: `You can chat with us directly on WhatsApp!
+PFRDA Certified
+Phone
+Phone:
+PKM
+Plan your dream amount
+Portfolio
+Portfolio Growth
+Portfolio Overview
+Powered by Single Point Wealth Management
+Press
+Privacy
+Projected Value
+Push alerts for every event.
+RBI Compliant
+Reports
+Request a Callback
+Request Callback
+Retirement
+Returns
+Risk management on
+Saturday – Sunday:
+SEBI Regulated
+See the power of compounding — your money doesn't just grow, it multiplies.
+See your money grow
+Service
+service provides sovereign-backed capital protection for your risk-free allocation.
+Services
+Shri Bijaya K. Padhi
+Shri Piyush K. Mishra
+Single Point
+Single Point Assistant
+Single Point Wealth Management
+Single Point Wealth Management | Your Wealth, One Point of Trust
+SIP — Axis Blue
+SIP / Lumpsum Calculator
+SIP Calculator
+Smart Alerts
+Smt. Namrata Panigrahi
+Sovereign-backed capital protection for your risk-free allocation.
+Start Your Journey
+Stay Updated
+Submit Request
+Subscribe
+Target Achiever
+Target Amount
+Target Money Achiever
+Tax Centre
+Tax Planning
+Tax Saved
+Tax-Loss Harvesting
+Tech
+Tech & App
+tech platform
+Technology
+Tell us about your goals
+Term plans with top claim settlement ratios — protecting what matters most.
+Terms
+that beat inflation — your capital is always working harder.
+These are carefully selected FDs with strong credit ratings for safety and better returns than traditional bank FDs.` }, { keywords: ['bond', 'government', 'sovereign'], answer: `Our
+this.sanitizer.bypassSecurityTrustHtml(this.ui.lightboxScreenHtml())); close(): void { this.ui.closeLightbox(); } onOverlayClick(event: MouseEvent): void { const target = event.target as HTMLElement; if (target.id === 'lightbox') { this.close(); } } }
+Three decades of combined expertise across India and the United Kingdom — united by one mission: your financial well-being.
+Time Period (Years)
+to track your wealth in real time:
+Tools
+Total
+Total Invested
+Total Value
+Track every milestone.
+Track every rupee, every goal, every move — from anywhere on the planet!` }, { keywords: ['founder', 'team', 'leader', 'director', 'bijaya', 'piyush', 'namrata'], answer: `Our leadership team brings 30+ years of combined expertise:
+Track every rupee, every goal, every move — in real time, from anywhere on the planet.
+Traditional (7%)
+Transactions
+Trust.
+Trusted by 1,200+ Indian Families
+Vehicle Insurance
+Visual progress for every life milestone.
+Want me to help you get started with mutual funds?` }, { keywords: ['insurance', 'life', 'term plan', 'cover', 'health'], answer: `We provide comprehensive insurance solutions:
+We blend disciplined financial stewardship with the energy of India's markets — building regulation-first strategies that protect your today and multiply your tomorrow.
+We help you compare options and find the best rates available. Want to know more?` }, { keywords: ['fd', 'fixed deposit', 'deposit'], answer: `We offer
+We're here to serve you six days a week!` }, { keywords: ['about', 'who', 'company', 'single point', 'background', 'history'], answer: `Drawing from
+Wealth Advisory
+Wealth Created
+Wealth Gained
+Web Dashboard
+What We Do
+What We Offer
+WhatsApp
+WhatsApp us
+Who We Are
+With a traditional product at
+with negotiated rates through our banking partners — bringing your dream home closer!
+Would you like a personalized insurance recommendation?` }, { keywords: ['tax', 'saving', '80c', 'elss', 'planning'], answer: `Our tax planning services include:
+Would you like to know more about any specific service?` }, { keywords: ['contact', 'phone', 'call', 'number', 'reach'], answer: `You can reach us at:
+XIRR
+Years Experience
+You can find them under the
+Your future is waiting.
+Your Journey to the Goal
+Your Returns
+Your Wealth Deserves
+Your wealth deserves a Single Point of Trust!` }, { keywords: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'hola'], answer: `Hello! 👋 Welcome to Single Point Wealth Management. I'm here to help you with information about our services, contact details, working hours, and more.
+Your Wealth, Always
+Yr ${d.yr}
+Zero-depreciation mobility covers — drive with total confidence.

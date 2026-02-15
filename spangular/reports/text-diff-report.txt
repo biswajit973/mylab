@@ -1,0 +1,3 @@
+source_text_count=216
+angular_text_count=357
+missing_count=0
